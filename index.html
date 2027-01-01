@@ -249,7 +249,26 @@ body *::before, body *::after {
 .bubble-garden .bubble:hover{
   filter:drop-shadow(0 10px 14px rgba(45,91,135,.22));
 }
-\n</style>
+\n
+/* Slow wandering movement across the bubble sky */
+.bubble-garden .bubble{
+  animation: bubble-wander var(--t,14s) ease-in-out infinite alternate;
+  animation-delay:var(--delay,0s);
+  will-change:transform;
+}
+@keyframes bubble-wander{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  25%{transform:translate3d(calc(var(--dx)*.55),calc(var(--dy)*-.35),0) rotate(calc(var(--rot)*.45))}
+  55%{transform:translate3d(calc(var(--dx)*-.35),var(--dy),0) rotate(calc(var(--rot)*-.6))}
+  78%{transform:translate3d(var(--dx),calc(var(--dy)*.35),0) rotate(var(--rot))}
+  100%{transform:translate3d(calc(var(--dx)*-.45),calc(var(--dy)*-.65),0) rotate(calc(var(--rot)*-.35))}
+}
+.bubble-garden .bubble:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .bubble-garden .bubble{animation:none}
+}
+
+</style>
 
 </head>
 <body>
@@ -337,18 +356,37 @@ body *::before, body *::after {
     stage.replaceChildren();
     const mobile = window.matchMedia('(max-width:650px)').matches;
     const cols = mobile ? 2 : 4;
-    const gap = mobile ? 132 : 154;
+    const gapX = mobile ? 46 : 70;
+    const gapY = mobile ? 150 : 170;
     const rows = Math.max(1, Math.ceil(data.length / cols));
-    stage.style.height = Math.max(260, rows * gap + 45) + 'px';
+    const stageHeight = Math.max(430, rows * gapY + 100);
+    stage.style.height = stageHeight + 'px';
+
+    // Spread bubbles across the whole sky, with a little randomness in every slot.
+    const slots = [];
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) slots.push({row, col});
+    }
+    for (let i = slots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+
     data.forEach((wish, index) => {
       const bubble = document.createElement('button');
       bubble.type = 'button';
       bubble.className = 'bubble';
-      const col = index % cols;
-      const row = Math.floor(index / cols);
-      const size = mobile ? 82 + (index % 3) * 10 : 92 + (index % 3) * 12;
-      const offset = (row % 2) * 8;
-      bubble.style.cssText = `width:${size}px;height:${size}px;left:calc(${(col+.5)*100/cols}% - ${size/2}px + ${offset}px);top:${row*gap+18+(index%2)*18}px;--t:${7+index%4*2}s;--delay:${-index*.7}s`;
+      const slot = slots[index];
+      const size = mobile ? 76 + (index % 4) * 9 : 88 + (index % 4) * 13;
+      const cellW = 100 / cols;
+      const leftPct = (slot.col + .5) * cellW + (Math.random() * 12 - 6);
+      const topPx = slot.row * gapY + 24 + Math.random() * 48;
+      const dx = Math.round((Math.random() * 2 - 1) * (mobile ? 34 : 58));
+      const dy = Math.round((Math.random() * 2 - 1) * (mobile ? 44 : 68));
+      const duration = 9 + Math.random() * 10;
+      const delay = -Math.random() * duration;
+      const rotation = Math.round((Math.random() * 2 - 1) * 13);
+      bubble.style.cssText = `width:${size}px;height:${size}px;left:calc(${leftPct}% - ${size/2}px);top:${topPx}px;--t:${duration}s;--delay:${delay}s;--dx:${dx}px;--dy:${dy}px;--rot:${rotation}deg`;
       bubble.setAttribute('aria-label', '소원 비눗방울 열기');
       bubble.innerHTML = svg(wish.shape, C[wish.colour] || C.blue, index);
       bubble.addEventListener('click', () => {
