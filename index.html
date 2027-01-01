@@ -205,6 +205,20 @@ body *::before, body *::after {
 }
 /* Silkscreen supplies the pixel look for Latin text; DungGeunMo is the pixel-style
    Korean fallback because Silkscreen does not contain Hangul glyphs. */
+
+/* Iridescent bubble artwork: visual-only overrides */
+.bubble-garden{
+  background-color:#8ec8f3;
+  background-image:linear-gradient(180deg,rgba(96,174,239,.50),rgba(88,166,236,.70)),url("bubble-sky-reference.jpg");
+  background-size:cover;
+  background-position:center 42%;
+}
+.bubble-garden:before{opacity:.10}
+.bubble-garden .bubble{filter:drop-shadow(0 8px 10px rgba(28,83,145,.20))}
+.bubble-garden .bubble svg{overflow:visible}
+.bubble-garden .bubble:hover{filter:drop-shadow(0 12px 14px rgba(28,83,145,.26))}
+@media(prefers-reduced-motion:reduce){.bubble-garden .bubble{animation:none}}
+
 </style>
 
 </head>
@@ -255,8 +269,26 @@ body *::before, body *::after {
   }
   function svg(id, colors, index) {
     const path = (S[id] || S.circle)[1];
-    const gid = 'bubble-fill-' + index;
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${gid}" cx="30%" cy="24%" r="78%"><stop stop-color="${colors[0]}" stop-opacity=".98"/><stop offset="1" stop-color="${colors[1]}" stop-opacity=".88"/></radialGradient></defs><path d="${path}" fill="url(#${gid})" stroke="white" stroke-opacity=".95" stroke-width="3"/><path d="M30 25 Q39 14 49 19 M24 34 Q20 43 24 49" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="67" cy="68" r="3" fill="white" opacity=".55"/></svg>`;
+    const clip = 'bubble-shape-' + index;
+    const gloss = 'bubble-gloss-' + index;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="${clip}"><path d="${path}"/></clipPath>
+        <radialGradient id="${gloss}" cx="28%" cy="18%" r="82%">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+          <stop offset=".42" stop-color="#ffffff" stop-opacity=".10"/>
+          <stop offset="1" stop-color="#8edcff" stop-opacity=".18"/>
+        </radialGradient>
+      </defs>
+      <g clip-path="url(#${clip})">
+        <image href="iridescent-bubble.png" x="-3" y="-3" width="106" height="106" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="0" y="0" width="100" height="100" fill="url(#${gloss})"/>
+      </g>
+      <path d="${path}" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="1.35"/>
+      <path d="M25 28 Q31 14 45 17" fill="none" stroke="white" stroke-opacity=".92" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M20 38 Q18 46 23 51" fill="none" stroke="#ffd9fb" stroke-opacity=".8" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="70" cy="72" r="2.1" fill="white" opacity=".68"/>
+    </svg>`;
   }
   function draw() {
     const stage = $('#stage');
