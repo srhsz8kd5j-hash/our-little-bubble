@@ -268,12 +268,55 @@ body *::before, body *::after {
   .bubble-garden .bubble{animation:none}
 }
 
+
+/* Three selectable sky themes */
+.bubble-garden .garden-tools{
+  display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:0 0 auto;
+}
+.bubble-garden .theme-switch{
+  display:flex;gap:7px;align-items:center;
+  padding:6px 8px;border:1px solid rgba(62,77,105,.35);
+  border-radius:999px;background:rgba(255,255,255,.68);
+  backdrop-filter:blur(8px);
+}
+.bubble-garden .theme-switch button{
+  width:31px;height:31px;border-radius:50%;
+  border:1px solid rgba(54,68,92,.32);
+  background:rgba(255,255,255,.65);color:#263b59;
+  font:12px 'DungGeunMo',monospace;cursor:pointer;
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.bubble-garden .theme-switch button[data-theme="1"]{background:linear-gradient(145deg,#a9d7f3,#f6c7db)}
+.bubble-garden .theme-switch button[data-theme="2"]{background:linear-gradient(145deg,#164d8c,#9ac9f4);color:white}
+.bubble-garden .theme-switch button[data-theme="3"]{background:linear-gradient(145deg,#9cb8ca,#e9f5ff)}
+.bubble-garden .theme-switch button.active{
+  outline:2px solid #fff;box-shadow:0 0 0 3px rgba(42,72,110,.55);
+  transform:scale(1.12);
+}
+#bubbleGarden[data-theme="1"]{
+  background-image:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),url("sky-theme-1.jpg");
+  background-size:cover;background-position:center 48%;
+}
+#bubbleGarden[data-theme="2"]{
+  background-image:linear-gradient(rgba(16,45,91,.10),rgba(16,45,91,.10)),url("sky-theme-2.jpg");
+  background-size:cover;background-position:center 48%;
+}
+#bubbleGarden[data-theme="3"]{
+  background-image:linear-gradient(rgba(220,239,250,.12),rgba(220,239,250,.12)),url("sky-theme-3.jpg");
+  background-size:cover;background-position:center 48%;
+}
+@media(max-width:650px){
+  .bubble-garden .garden-tools{gap:8px}
+  .bubble-garden .theme-switch{gap:5px;padding:5px}
+  .bubble-garden .theme-switch button{width:28px;height:28px}
+}
+
 </style>
 
 </head>
 <body>
 <header class="top"><div class="brand">WISHES IN THE AIR / 2027</div><nav><a href="#bubbleGarden">BUBBLE SKY</a><a href="#all">ALL WISHES</a><a href="#" id="navAdd">BLOW ONE ↗</a></nav><div id="userState">OUR SHARED SKY</div></header>
-<main id="app"><section class="hero"><div class="hero-head"><span class="stamp">2027</span><span class="stamp">OUR LITTLE UNIVERSE</span></div><div class="title-flourish">✳</div><h1 class="big-title">Make a<br><span>wish.</span></h1><div class="intro">A little wish, blown into the open air.<br>우리의 소망을 하나씩 불어 넣고,<br>같은 하늘 아래 둥실 띄워두기.</div><div class="doodle d1">〰</div><div class="doodle d2">✧</div><div class="actionbar"><button class="action" id="add">＋ BLOW A BUBBLE</button><button class="action alt" id="random">✳ RANDOM WISH</button><a class="action sky-link" href="#bubbleGarden">◎ OPEN BUBBLE SKY</a></div><div class="hero-bottom"><strong>LET IT FLOAT.</strong><span>TOUCH A BUBBLE<br>TO FIND A WISH ↓</span></div></section><section class="bubble-garden" id="bubbleGarden"><div class="garden-head"><div><span class="garden-kicker">OUR SHARED LITTLE UNIVERSE</span><h2>Bubble sky.</h2><p>각자의 소원이 한곳에 모여 둥실둥실 떠다니는 하늘.</p></div><div class="garden-count" id="gardenCount">00 BUBBLES</div></div><div class="bubble-stage" id="stage" aria-label="친구들의 소원 비눗방울"></div><div class="garden-foot">TOUCH ANY BUBBLE TO OPEN THE WISH</div></section><section class="section" id="all"><div class="section-head"><div><div class="eyebrow">A COLLECTION OF LITTLE THINGS</div><h2>All wishes.</h2></div><div class="count" id="count">00 ENTRIES</div></div><div class="list" id="list"></div></section></main>
+<main id="app"><section class="hero"><div class="hero-head"><span class="stamp">2027</span><span class="stamp">OUR LITTLE UNIVERSE</span></div><div class="title-flourish">✳</div><h1 class="big-title">Make a<br><span>wish.</span></h1><div class="intro">A little wish, blown into the open air.<br>우리의 소망을 하나씩 불어 넣고,<br>같은 하늘 아래 둥실 띄워두기.</div><div class="doodle d1">〰</div><div class="doodle d2">✧</div><div class="actionbar"><button class="action" id="add">＋ BLOW A BUBBLE</button><button class="action alt" id="random">✳ RANDOM WISH</button><a class="action sky-link" href="#bubbleGarden">◎ OPEN BUBBLE SKY</a></div><div class="hero-bottom"><strong>LET IT FLOAT.</strong><span>TOUCH A BUBBLE<br>TO FIND A WISH ↓</span></div></section><section class="bubble-garden" id="bubbleGarden"><div class="garden-head"><div><span class="garden-kicker">OUR SHARED LITTLE UNIVERSE</span><h2>Bubble sky.</h2><p>각자의 소원이 한곳에 모여 둥실둥실 떠다니는 하늘.</p></div><div class="garden-tools"><div class="garden-count" id="gardenCount">00 BUBBLES</div><div class="theme-switch" id="themeSwitch" aria-label="하늘 테마 선택"><button type="button" data-theme="1" aria-label="파스텔 구름 하늘" title="1. 파스텔 구름">1</button><button type="button" data-theme="2" aria-label="별빛 구름 하늘" title="2. 별빛 구름">2</button><button type="button" data-theme="3" aria-label="반짝이는 바다" title="3. 반짝이는 바다">3</button></div></div></div><div class="bubble-stage" id="stage" aria-label="친구들의 소원 비눗방울"></div><div class="garden-foot">TOUCH ANY BUBBLE TO OPEN THE WISH</div></section><section class="section" id="all"><div class="section-head"><div><div class="eyebrow">A COLLECTION OF LITTLE THINGS</div><h2>All wishes.</h2></div><div class="count" id="count">00 ENTRIES</div></div><div class="list" id="list"></div></section></main>
 <footer class="footer"><span>WISHES IN THE AIR — 2027</span><span>MADE TO FLOAT, MADE TO SHARE.</span></footer>
 <div class="backdrop" id="create"><div class="modal"><button class="close" data-close>×</button><small>MAKE YOUR OWN LITTLE THING</small><h3>Blow a wish.</h3><label>YOUR WISH</label><textarea id="wish" maxlength="100" placeholder="올해 해보고 싶은 일을 적어주세요."></textarea><label>SHAPE</label><div class="shapes" id="shapePicks"></div><label>COLOUR</label><div class="swatches" id="colorPicks"></div><div class="modal-actions"><button data-close style="background:transparent;color:var(--choco)">CANCEL</button><button id="submit">BLOW IT ↗</button></div></div></div>
 <div class="backdrop" id="view"><div class="reveal"><small>ONE OF OUR LITTLE WISHES</small><p id="viewText"></p><small id="viewNo"></small><p><button data-close>BACK TO THE SKY</button></p></div></div>
@@ -527,6 +570,19 @@ body *::before, body *::after {
     }
   }
 
+  function applySkyTheme(theme) {
+    const section = $('#bubbleGarden');
+    if (!section) return;
+    const safeTheme = ['1', '2', '3'].includes(String(theme)) ? String(theme) : '1';
+    section.dataset.theme = safeTheme;
+    document.querySelectorAll('#themeSwitch [data-theme]').forEach(button => {
+      const active = button.dataset.theme === safeTheme;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    try { localStorage.setItem('our-little-bubble-sky-theme', safeTheme); } catch (_) {}
+  }
+
   function init() {
     // Bind local UI first. A network/CDN failure must never disable the buttons.
     $('#add').addEventListener('click', openCreate);
@@ -537,6 +593,13 @@ body *::before, body *::after {
       const index = Math.floor(Math.random() * data.length);
       showWish(data[index], index);
     });
+    $('#themeSwitch').addEventListener('click', event => {
+      const button = event.target.closest('[data-theme]');
+      if (button) applySkyTheme(button.dataset.theme);
+    });
+    let savedTheme = '1';
+    try { savedTheme = localStorage.getItem('our-little-bubble-sky-theme') || '1'; } catch (_) {}
+    applySkyTheme(savedTheme);
     $('#shapePicks').addEventListener('click', event => {
       const button = event.target.closest('[data-shape]');
       if (button) { shape = button.dataset.shape; renderChoices(); }
