@@ -219,7 +219,37 @@ body *::before, body *::after {
 .bubble-garden .bubble:hover{filter:drop-shadow(0 12px 14px rgba(28,83,145,.26))}
 @media(prefers-reduced-motion:reduce){.bubble-garden .bubble{animation:none}}
 
-</style>
+
+/* Two-step wish deletion */
+.row .wish-delete{
+  flex:0 0 auto;
+  border:1px solid rgba(74,126,165,.35);
+  border-radius:999px;
+  padding:7px 11px;
+  background:rgba(255,255,255,.72);
+  color:#426d91;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+.row .wish-delete.confirming{
+  background:#fff0f5;
+  border-color:#e99ab8;
+  color:#a33d68;
+}
+.row .wish-delete:disabled{opacity:.55;cursor:wait}
+
+
+/* Softer translucent iridescent bubbles */
+.bubble-garden .bubble{
+  opacity:.94;
+  filter:drop-shadow(0 7px 11px rgba(45,91,135,.15));
+}
+.bubble-garden .bubble svg{overflow:visible}
+.bubble-garden .bubble:hover{
+  filter:drop-shadow(0 10px 14px rgba(45,91,135,.22));
+}
+\n</style>
 
 </head>
 <body>
@@ -237,9 +267,9 @@ body *::before, body *::after {
 
   const S = {
     circle:['ROUND','M50 8 C73 8 92 27 92 50 C92 73 73 92 50 92 C27 92 8 73 8 50 C8 27 27 8 50 8Z'],
-    star:['STAR','M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z'],
+    star:['STAR','M50 9 C53 9 55 12 57 17 L63 34 L82 34 C89 34 92 39 86 44 L71 56 L77 75 C80 83 75 87 68 82 L50 70 L32 82 C25 87 20 83 23 75 L29 56 L14 44 C8 39 11 34 18 34 L37 34 L43 17 C45 12 47 9 50 9Z'],
     heart:['HEART','M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z'],
-    clover:['CLOVER','M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z'],
+    clover:['CLOVER','M50 48 C35 47 22 43 22 29 C22 17 35 11 43 20 C47 24 49 31 50 38 C51 31 53 24 57 20 C65 11 78 17 78 29 C78 43 65 47 50 48 C65 49 79 53 79 67 C79 79 66 85 57 76 C53 72 51 65 50 58 C49 65 47 72 43 76 C34 85 21 79 21 67 C21 53 35 49 50 48Z'],
     flower:['FLOWER','M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z'],
     cloud:['CLOUD','M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z'],
     moon:['MOON','M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z'],
@@ -270,26 +300,37 @@ body *::before, body *::after {
   function svg(id, colors, index) {
     const path = (S[id] || S.circle)[1];
     const clip = 'bubble-shape-' + index;
+    const tint = 'bubble-tint-' + index;
     const gloss = 'bubble-gloss-' + index;
+    const c1 = colors[0] || '#c6e4f2';
+    const c2 = colors[1] || '#8fb7e9';
     return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="${clip}"><path d="${path}"/></clipPath>
-        <radialGradient id="${gloss}" cx="28%" cy="18%" r="82%">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
-          <stop offset=".42" stop-color="#ffffff" stop-opacity=".10"/>
-          <stop offset="1" stop-color="#8edcff" stop-opacity=".18"/>
+        <linearGradient id="${tint}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${c1}" stop-opacity=".72"/>
+          <stop offset="48%" stop-color="${c2}" stop-opacity=".46"/>
+          <stop offset="100%" stop-color="${c1}" stop-opacity=".68"/>
+        </linearGradient>
+        <radialGradient id="${gloss}" cx="28%" cy="17%" r="86%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".66"/>
+          <stop offset=".34" stop-color="#ffffff" stop-opacity=".18"/>
+          <stop offset=".72" stop-color="#ffffff" stop-opacity=".04"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".28"/>
         </radialGradient>
       </defs>
       <g clip-path="url(#${clip})">
-        <image href="iridescent-bubble.png" x="-3" y="-3" width="106" height="106" preserveAspectRatio="xMidYMid slice"/>
-        <rect x="0" y="0" width="100" height="100" fill="url(#${gloss})"/>
+        <image href="iridescent-bubble.png" x="-3" y="-3" width="106" height="106" opacity=".48" preserveAspectRatio="xMidYMid slice"/>
+        <rect width="100" height="100" fill="url(#${tint})" style="mix-blend-mode:screen"/>
+        <rect width="100" height="100" fill="url(#${gloss})"/>
       </g>
-      <path d="${path}" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="1.35"/>
-      <path d="M25 28 Q31 14 45 17" fill="none" stroke="white" stroke-opacity=".92" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M20 38 Q18 46 23 51" fill="none" stroke="#ffd9fb" stroke-opacity=".8" stroke-width="1.7" stroke-linecap="round"/>
-      <circle cx="70" cy="72" r="2.1" fill="white" opacity=".68"/>
+      <path d="${path}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.55" stroke-linejoin="round"/>
+      <path d="M25 28 Q31 14 45 17" fill="none" stroke="white" stroke-opacity=".96" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M20 38 Q18 46 23 51" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="70" cy="72" r="2.1" fill="white" opacity=".72"/>
     </svg>`;
   }
+
   function draw() {
     const stage = $('#stage');
     if (!stage) return;
@@ -337,10 +378,54 @@ body *::before, body *::after {
       const meta = document.createElement('span');
       meta.className = 'meta';
       meta.textContent = (S[wish.shape] || S.circle)[0] + ' · ' + (wish.colour || 'blue').toUpperCase();
-      row.append(number, text, meta);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'wish-delete';
+      remove.textContent = '삭제';
+      remove.setAttribute('aria-label', '이 소원 삭제');
+      remove.addEventListener('click', () => deleteWish(wish, remove));
+      row.append(number, text, meta, remove);
       list.appendChild(row);
     });
   }
+  const deleteConfirmTimers = new WeakMap();
+  async function deleteWish(wish, button) {
+    if (button.dataset.confirm !== 'yes') {
+      button.dataset.confirm = 'yes';
+      button.textContent = '한 번 더 눌러 삭제';
+      button.classList.add('confirming');
+      const oldTimer = deleteConfirmTimers.get(button);
+      if (oldTimer) clearTimeout(oldTimer);
+      const timer = setTimeout(() => {
+        button.dataset.confirm = '';
+        button.textContent = '삭제';
+        button.classList.remove('confirming');
+      }, 4000);
+      deleteConfirmTimers.set(button, timer);
+      return;
+    }
+
+    button.disabled = true;
+    if (supabase && wish.id != null) {
+      try {
+        const { error } = await supabase.from('wishes').delete().eq('id', wish.id);
+        if (error) throw error;
+        await loadRemote();
+      } catch (error) {
+        console.error('Shared delete failed:', error);
+        button.disabled = false;
+        button.dataset.confirm = '';
+        button.textContent = '삭제';
+        button.classList.remove('confirming');
+        alert('공유 소원을 삭제하지 못했어요. Supabase DELETE 권한을 확인해 주세요.');
+      }
+    } else {
+      data = data.filter(item => item !== wish);
+      saveLocal();
+      render();
+    }
+  }
+
   function render() { draw(); renderList(); }
   function showWish(wish, index) {
     $('#viewText').textContent = '“' + wish.text + '”';
