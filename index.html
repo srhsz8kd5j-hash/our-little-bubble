@@ -128,7 +128,18 @@ textarea{font:18px 'DungGeunMo',monospace;border:2px solid #cbbd9d}
 <main id="app"><section class="hero"><div class="hero-head"><span class="stamp">2027</span><span class="stamp">JUST OUR CIRCLE</span></div><div class="title-flourish">✳</div><h1 class="big-title">Make a<br><span>wish.</span></h1><div class="intro">A little wish, blown into the open air.<br>우리의 소망을 하나씩 불어 넣고,<br>같은 하늘 아래 둥실 띄워두기.</div><div class="bubble-stage" id="stage"></div><div class="doodle d1">〰</div><div class="doodle d2">✧</div><div class="actionbar"><button class="action" id="add" type="button" onclick="document.getElementById('create').classList.add('show')">＋ BLOW A BUBBLE</button><button class="action alt" id="random">✳ RANDOM WISH</button></div><div class="hero-bottom"><strong>LET IT FLOAT.</strong><span>TOUCH A BUBBLE<br>TO FIND A WISH ↓</span></div></section><section class="section" id="all"><div class="section-head"><div><div class="eyebrow">A COLLECTION OF LITTLE THINGS</div><h2>All wishes.</h2></div><div class="count" id="count">00 ENTRIES</div></div><div class="list" id="list"></div></section></main>
 
 <footer class="footer"><span>WISHES IN THE AIR — 2027</span><span>MADE TO FLOAT, MADE TO SHARE.</span></footer>
-<div class="backdrop" id="create"><div class="modal"><button class="close" data-close>×</button><small>MAKE YOUR OWN LITTLE THING</small><h3>Blow a wish.</h3><label>YOUR WISH</label><textarea id="wish" maxlength="100" placeholder="올해 해보고 싶은 일을 적어주세요."></textarea><label>SHAPE</label><div class="shapes" id="shapePicks"></div><label>COLOUR</label><div class="swatches" id="colorPicks"></div><div class="modal-actions"><button data-close style="background:transparent;color:var(--choco)">CANCEL</button><button id="submit">BLOW IT ↗</button></div></div></div>
+<div class="backdrop" id="create"><div class="modal"><button class="close" data-close>×</button><small>MAKE YOUR OWN LITTLE THING</small><h3>Blow a wish.</h3><label>YOUR WISH</label><textarea id="wish" maxlength="100" placeholder="올해 해보고 싶은 일을 적어주세요."></textarea><label>SHAPE</label><div class="shapes" id="shapePicks">
+<button type="button" class="pick active" data-shape="circle"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>ROUND</button>
+<button type="button" class="pick" data-shape="star"><svg viewBox="0 0 100 100"><path d="M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>STAR</button>
+<button type="button" class="pick" data-shape="heart"><svg viewBox="0 0 100 100"><path d="M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>HEART</button>
+<button type="button" class="pick" data-shape="clover"><svg viewBox="0 0 100 100"><path d="M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOVER</button>
+<button type="button" class="pick" data-shape="flower"><svg viewBox="0 0 100 100"><path d="M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>FLOWER</button>
+<button type="button" class="pick" data-shape="cloud"><svg viewBox="0 0 100 100"><path d="M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOUD</button>
+<button type="button" class="pick" data-shape="moon"><svg viewBox="0 0 100 100"><path d="M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>MOON</button>
+<button type="button" class="pick" data-shape="butterfly"><svg viewBox="0 0 100 100"><path d="M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>BUTTERFLY</button>
+</div><label>COLOUR</label><div class="swatches" id="colorPicks">
+<button type="button" class="swatch active" data-colour="blue" style="background:linear-gradient(135deg,#c6e4f2,#8fb7e9)" aria-label="blue"></button><button type="button" class="swatch" data-colour="pink" style="background:linear-gradient(135deg,#f4d0dc,#d7b6d7)" aria-label="pink"></button><button type="button" class="swatch" data-colour="mint" style="background:linear-gradient(135deg,#d4edc6,#a9d5b2)" aria-label="mint"></button><button type="button" class="swatch" data-colour="butter" style="background:linear-gradient(135deg,#fff0b9,#e5d28e)" aria-label="butter"></button><button type="button" class="swatch" data-colour="lilac" style="background:linear-gradient(135deg,#e2d4f0,#b6b6df)" aria-label="lilac"></button>
+</div><div class="modal-actions"><button data-close style="background:transparent;color:var(--choco)">CANCEL</button><button id="submit">BLOW IT ↗</button></div></div></div>
 <div class="backdrop" id="view"><div class="reveal"><small>ONE OF OUR LITTLE WISHES</small><p id="viewText"></p><small id="viewNo"></small><p><button data-close>BACK TO THE SKY</button></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 /* Public browser key only. Never place a service_role or secret key in this file. */
@@ -141,16 +152,20 @@ const C={blue:['#c6e4f2','#8fb7e9'],pink:['#f4d0dc','#d7b6d7'],mint:['#d4edc6','
 
 
 let data=[],shape='circle',colour='blue',channel=null;const $=s=>document.querySelector(s);
-// Render the shape and colour controls before any network-dependent setup.
+// Render controls immediately; do not let optional navigation or network setup block the form.
 
 function svg(id,c){let d=(S[id]||S.circle)[1];return `<svg viewBox="0 0 100 100"><defs><linearGradient id="fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${d}" fill="url(#fill)" stroke="rgba(255,255,255,.95)" stroke-width="2"/><path d="M30 25 Q39 14 49 19 M24 34 Q20 43 24 49" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`}
 function draw(){let stage=$('#stage');stage.innerHTML='';data.forEach((w,i)=>{let b=document.createElement('button');b.className='bubble';let size=58+(i%3)*18;b.style.cssText=`width:${size}px;height:${size}px;left:${(i*19+3)%86}%;top:${(i*23+4)%72}%;--t:${7+i%4*2}s;--delay:${-i}s`;b.innerHTML=svg(w.shape,C[w.colour]||C.blue);b.onclick=()=>{b.classList.add('burst');setTimeout(()=>show(w,i),180)};stage.append(b)})}
 function show(w,i){$('#viewText').textContent='“'+w.text+'”';$('#viewNo').textContent='WISH / '+String(i+1).padStart(3,'0');$('#view').classList.add('show')}
 function list(){let l=$('#list');l.innerHTML='';$('#count').textContent=String(data.length).padStart(2,'0')+' ENTRIES';data.forEach((w,i)=>{let r=document.createElement('div');r.className='row';r.innerHTML=`<span class="no">${String(i+1).padStart(3,'0')}</span><span class="wish"></span><span class="meta">${(S[w.shape]||S.circle)[0]} · ${(w.colour||'blue').toUpperCase()}</span>`;r.querySelector('.wish').textContent=w.text;l.append(r)})}
-function choices(){$('#shapePicks').innerHTML=Object.entries(S).map(([k,v])=>`<button class="pick ${shape===k?'active':''}" data-shape="${k}"><svg viewBox="0 0 100 100"><path d="${v[1]}" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>${v[0]}</button>`).join('');$('#colorPicks').innerHTML=Object.entries(C).map(([k,v])=>`<button class="swatch ${colour===k?'active':''}" data-colour="${k}" style="background:linear-gradient(135deg,${v[0]},${v[1]})" aria-label="${k}"></button>`).join('')}
+function choices(){document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('active',b.dataset.shape===shape));document.querySelectorAll('[data-colour]').forEach(b=>b.classList.toggle('active',b.dataset.colour===colour))}
 function msg(t){console.info(t)}function openModal(){$('#create').classList.add('show');$('#wish').focus()}
 async function loadWishes(){if(!supabase){data=JSON.parse(localStorage.getItem('our-little-bubble-wishes')||'[]');draw();list();return}const {data:rows,error}=await supabase.from('wishes').select('id,text,shape,colour,created_at').order('created_at',{ascending:true});if(error){alert('목록을 불러오지 못했어요. Supabase 권한 설정을 확인해 주세요.');console.error(error);return}data=rows.map(x=>({id:x.id,text:x.text,shape:x.shape,colour:x.colour}));draw();list()}
-$('#add').onclick=openModal;$('#navAdd').onclick=e=>{e.preventDefault();openModal()};$('#shapePicks').onclick=e=>{let b=e.target.closest('[data-shape]');if(b){shape=b.dataset.shape;choices()}};$('#colorPicks').onclick=e=>{let b=e.target.closest('[data-colour]');if(b){colour=b.dataset.colour;choices()}};
+choices();
+$('#add').addEventListener('click',openModal);
+const navAdd=$('#navAdd'); if(navAdd) navAdd.addEventListener('click',e=>{e.preventDefault();openModal()});
+$('#shapePicks').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(b){shape=b.dataset.shape;choices()}});
+$('#colorPicks').addEventListener('click',e=>{const b=e.target.closest('[data-colour]');if(b){colour=b.dataset.colour;choices()}});
 $('#submit').addEventListener('click', async (e)=>{
   e.preventDefault(); e.stopPropagation();
   const btn=$('#submit'); const t=$('#wish').value.trim();
@@ -182,7 +197,6 @@ $('#submit').addEventListener('click', async (e)=>{
 });
 $('#random').onclick=()=>{if(data.length){let i=Math.floor(Math.random()*data.length);show(data[i],i)}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.backdrop').classList.remove('show'));document.querySelectorAll('.backdrop').forEach(b=>b.onclick=e=>{if(e.target===b)b.classList.remove('show')});
-choices();
 if(!configured){console.warn('Supabase 설정값을 확인해 주세요.');loadWishes()}
 else if(!supabase){console.error('Supabase SDK did not load. Running local preview mode.');loadWishes();}
 else{loadWishes();channel=supabase.channel('shared-wishes').on('postgres_changes',{event:'*',schema:'public',table:'wishes'},loadWishes).subscribe()}
