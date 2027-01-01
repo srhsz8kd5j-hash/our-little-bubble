@@ -134,12 +134,15 @@ textarea{font:18px 'DungGeunMo',monospace;border:2px solid #cbbd9d}
 /* Public browser key only. Never place a service_role or secret key in this file. */
 const SUPABASE_URL="https://xuvsjrinrucdvjdckgsg.supabase.co",SUPABASE_ANON_KEY="sb_publishable_OqHiX-uDFa5Raz5i1mN6Eg_EpL3lZMQ";
 const configured=!SUPABASE_URL.startsWith("PASTE_")&&!SUPABASE_ANON_KEY.startsWith("PASTE_");
-const supabase=(configured && window.supabase && window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let supabase=null;
+try { if(configured && window.supabase && typeof window.supabase.createClient==='function') supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); } catch(err) { console.error('Supabase initialization failed; local mode enabled.',err); }
 const S={circle:['ROUND','M50 8 C73 8 92 27 92 50 C92 73 73 92 50 92 C27 92 8 73 8 50 C8 27 27 8 50 8Z'],star:['STAR','M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z'],heart:['HEART','M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z'],clover:['CLOVER','M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z'],flower:['FLOWER','M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z'],cloud:['CLOUD','M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z'],moon:['MOON','M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z'],butterfly:['BUTTERFLY','M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z']};
 const C={blue:['#c6e4f2','#8fb7e9'],pink:['#f4d0dc','#d7b6d7'],mint:['#d4edc6','#a9d5b2'],butter:['#fff0b9','#e5d28e'],lilac:['#e2d4f0','#b6b6df']};
 
 
 let data=[],shape='circle',colour='blue',channel=null;const $=s=>document.querySelector(s);
+// Render the shape and colour controls before any network-dependent setup.
+
 function svg(id,c){let d=(S[id]||S.circle)[1];return `<svg viewBox="0 0 100 100"><defs><linearGradient id="fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${d}" fill="url(#fill)" stroke="rgba(255,255,255,.95)" stroke-width="2"/><path d="M30 25 Q39 14 49 19 M24 34 Q20 43 24 49" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`}
 function draw(){let stage=$('#stage');stage.innerHTML='';data.forEach((w,i)=>{let b=document.createElement('button');b.className='bubble';let size=58+(i%3)*18;b.style.cssText=`width:${size}px;height:${size}px;left:${(i*19+3)%86}%;top:${(i*23+4)%72}%;--t:${7+i%4*2}s;--delay:${-i}s`;b.innerHTML=svg(w.shape,C[w.colour]||C.blue);b.onclick=()=>{b.classList.add('burst');setTimeout(()=>show(w,i),180)};stage.append(b)})}
 function show(w,i){$('#viewText').textContent='“'+w.text+'”';$('#viewNo').textContent='WISH / '+String(i+1).padStart(3,'0');$('#view').classList.add('show')}
@@ -180,7 +183,7 @@ $('#submit').addEventListener('click', async (e)=>{
 $('#random').onclick=()=>{if(data.length){let i=Math.floor(Math.random()*data.length);show(data[i],i)}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.backdrop').classList.remove('show'));document.querySelectorAll('.backdrop').forEach(b=>b.onclick=e=>{if(e.target===b)b.classList.remove('show')});
 choices();
-if(!configured){alert('Supabase 설정값을 확인해 주세요.');loadWishes()}
+if(!configured){console.warn('Supabase 설정값을 확인해 주세요.');loadWishes()}
 else if(!supabase){console.error('Supabase SDK did not load. Running local preview mode.');loadWishes();}
 else{loadWishes();channel=supabase.channel('shared-wishes').on('postgres_changes',{event:'*',schema:'public',table:'wishes'},loadWishes).subscribe()}
 </script></body></html><style>
