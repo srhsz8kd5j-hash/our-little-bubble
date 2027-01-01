@@ -3,238 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Our Little Bubble</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
-@font-face{font-family:'DungGeunMo';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2107@1.1/DungGeunMo.woff') format('woff');font-weight:normal;font-style:normal;font-display:swap;}
-:root{--sky:#b8d4e6;--blue:#8fb7e9;--mint:#c5e9b8;--red:#ef252b;--butter:#fff0b9;--choco:#432e2e;--paper:#f4f2eb;--ink:#25343b;--mono:'Silkscreen','DungGeunMo',monospace}
-*{box-sizing:border-box;-webkit-font-smoothing:none;text-rendering:geometricPrecision}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:'DungGeunMo','Silkscreen',monospace}button,textarea{font:inherit}button{cursor:pointer}
-.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:var(--sky);font:10px var(--mono);letter-spacing:.08em;border-bottom:1px solid rgba(30,60,80,.18)}
-.top a{color:inherit;text-decoration:none;margin-left:22px}.brand{font-weight:500}
-.hero{min-height:calc(100svh - 56px);position:relative;overflow:hidden;background:linear-gradient(140deg,#a9c9e7,#c9e0e9 58%,#e4e7e0);padding:4vh 5vw 32px}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 35%,rgba(255,255,255,.15)),url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");opacity:.45;pointer-events:none}
-.hero-head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:start;font:10px var(--mono);letter-spacing:.08em;color:#f8f7f1}
-.stamp{border:1px solid currentColor;border-radius:99px;padding:6px 11px}
-.big-title{position:relative;z-index:2;color:var(--red);font-family:'Silkscreen','DungGeunMo',monospace;font-size:clamp(52px,10vw,132px);font-weight:800;line-height:.72;letter-spacing:-.09em;margin:8vh 0 0;max-width:1000px;text-shadow:1px 1px rgba(255,255,255,.2)}
-.big-title span{display:block;margin-left:12vw;font-style:italic;font-weight:700}
-.title-flourish{position:absolute;z-index:2;right:8vw;top:11vh;color:var(--red);font:clamp(65px,10vw,130px) 'DungGeunMo','Silkscreen',monospace;transform:rotate(12deg)}
-.intro{position:relative;z-index:2;margin:6vh 0 0 2vw;max-width:280px;color:#e72a2f;font-size:11px;line-height:1.25;font-weight:600}
-.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;margin-top:6vh;color:#f8f7f1;font:10px var(--mono);letter-spacing:.06em}
-.hero-bottom strong{font:700 clamp(18px,3vw,34px) 'DungGeunMo','Silkscreen',monospace;color:var(--red);letter-spacing:-.04em}
-.bubble-stage{position:absolute;z-index:1;right:5vw;top:28%;width:53vw;height:48%;min-height:260px}
-.bubble{position:absolute;border:0;background:transparent;padding:0;filter:drop-shadow(0 8px 8px rgba(48,85,110,.12));animation:float var(--t) ease-in-out infinite alternate;animation-delay:var(--delay);transition:transform .3s}
-.bubble:hover{transform:scale(1.1) rotate(4deg)}
-.bubble svg{width:100%;height:100%;overflow:visible}
-.bubble.burst{animation:burst .38s forwards}
-@keyframes float{from{translate:-6px 12px;rotate:-5deg}to{translate:13px -24px;rotate:7deg}}
-@keyframes burst{to{scale:.05;opacity:0}}
-.actionbar{position:relative;z-index:4;display:flex;gap:10px;margin:4vh 0 0 2vw;flex-wrap:wrap}
-.action{border:1px solid var(--red);background:var(--red);color:white;padding:13px 19px;font:10px var(--mono);letter-spacing:.07em}
-.action.alt{background:transparent;color:var(--red)}
-.doodle{position:absolute;color:var(--mint);font-size:clamp(70px,12vw,170px);font-family:'DungGeunMo','Silkscreen',monospace;z-index:2;pointer-events:none;text-shadow:-1px -1px var(--ink),1px 1px var(--ink)}
-.d1{left:-2vw;top:49%;transform:rotate(-18deg)}.d2{right:2vw;bottom:6%;transform:rotate(22deg);font-size:90px}
-.section{padding:90px 6vw 100px;background:var(--paper)}
-.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #b9b7ae;padding-bottom:18px}
-.eyebrow{font:10px var(--mono);letter-spacing:.15em;color:#81837e}
-h2{font:700 clamp(40px,7vw,86px) 'Silkscreen','DungGeunMo',monospace;letter-spacing:-.07em;margin:8px 0 0;color:var(--choco)}
-.count{font:10px var(--mono)}
-.list{margin-top:12px}.row{display:grid;grid-template-columns:65px 1fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid #d6d2c7}
-.no{font:10px var(--mono);color:#999}.wish{font:19px 'DungGeunMo','Silkscreen',monospace}.meta{font:9px var(--mono);color:#85877e}
-.footer{background:var(--choco);color:var(--butter);padding:30px 6vw;display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:.08em}
-.backdrop{position:fixed;inset:0;background:rgba(30,42,48,.45);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.backdrop.show{display:flex}
-.modal{width:min(500px,100%);max-height:92vh;overflow:auto;background:var(--butter);padding:30px;position:relative;border:1px solid white;box-shadow:12px 12px 0 var(--red)}
-.close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:25px;color:var(--choco)}
-.modal small{font:10px var(--mono);letter-spacing:.14em;color:#8b6d55}.modal h3{font:700 25px 'DungGeunMo','Silkscreen',monospace;color:var(--choco);margin:12px 0 22px}
-label{display:block;font:10px var(--mono);letter-spacing:.12em;margin:18px 0 8px;color:#745c4d}
-textarea{width:100%;min-height:90px;border:1px solid #cbbd9d;background:#fffaf0;padding:13px;color:var(--choco);outline:none;font:16px 'DungGeunMo','Silkscreen',monospace}
-.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pick{background:transparent;border:1px solid #d5c8aa;padding:10px 3px;display:grid;place-items:center;gap:5px;color:var(--choco);font-size:11px}.pick.active{background:#d8e9d6;border-color:#4d7963}
-.pick svg{width:28px;height:28px}.swatches{display:flex;gap:10px}.swatch{width:29px;height:29px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #b9ac91}.swatch.active{box-shadow:0 0 0 2px var(--red)}
-.modal-actions{display:flex;justify-content:end;gap:8px;margin-top:24px}.modal-actions button{padding:12px 17px;border:1px solid var(--choco);background:var(--choco);color:var(--butter);font:10px var(--mono)}
-.reveal{background:var(--paper);width:min(430px,100%);padding:42px 30px;text-align:center;box-shadow:10px 10px 0 var(--red)}.reveal small{font:10px var(--mono);letter-spacing:.14em}.reveal p{font:22px/1.55 'DungGeunMo','Silkscreen',monospace;margin:25px 0}.reveal button{border:0;background:var(--red);color:white;padding:12px 18px;font:10px var(--mono)}
-@media(max-width:650px){.top{padding:0 18px}.top nav a{margin-left:10px}.hero{padding:25px 20px}.big-title{font-size:clamp(42px,13vw,82px);margin-top:11vh}.big-title span{margin-left:8vw}.bubble-stage{width:82vw;right:2vw;top:38%;height:38%}.intro{margin-top:7vh}.hero-bottom{margin-top:6vh}.d1{top:61%}.section{padding:65px 22px}.row{grid-template-columns:40px 1fr;gap:10px}.meta{grid-column:2}.footer{gap:12px;flex-wrap:wrap}}
-
-/* ART DIRECTION — sky poster / independent magazine / pixel lettering */
-:root{
- --sky:#b9d9e8;--blue:#77a9d7;--mint:#c5e8c5;--red:#ed272e;
- --butter:#fff0b8;--choco:#4a302e;--paper:#f7f2e8;--ink:#302c2a;
- --mono:'Silkscreen','DungGeunMo',monospace;
-}
-*{-webkit-font-smoothing:none!important;text-rendering:geometricPrecision}
-body{background:var(--paper);font-family:'DungGeunMo','Silkscreen',monospace}
-.top{height:62px;background:#f7f2e8;color:var(--choco);border-bottom:2px solid var(--choco);padding:0 5vw;font:12px 'Silkscreen',monospace;letter-spacing:.02em}
-.top .brand{font-size:12px}.top nav a{margin-left:26px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.hero{min-height:790px;background:#a9cde3;padding:34px 5.2vw 40px;isolation:isolate}
-.hero:before{opacity:.36;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.3'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-.hero:after{content:'A SKY FULL OF MAYBES';position:absolute;right:-10px;top:48%;writing-mode:vertical-rl;z-index:2;color:var(--choco);font:10px 'Silkscreen',monospace;letter-spacing:.08em}
-.hero-head{font:11px 'Silkscreen',monospace;color:var(--choco);align-items:center}
-.stamp{border:1.5px solid var(--choco);border-radius:0;padding:8px 12px;background:var(--butter);box-shadow:3px 3px 0 var(--choco)}
-.big-title{font-family:'Silkscreen','DungGeunMo',monospace;font-size:clamp(64px,12.6vw,174px);font-weight:700;line-height:.78;letter-spacing:-.075em;color:var(--red);margin:9vh 0 0;max-width:1080px;text-shadow:3px 3px 0 var(--butter)}
-.big-title span{font-family:'Silkscreen',monospace;font-style:normal;margin-left:17vw;letter-spacing:-.09em}
-.title-flourish{font:clamp(75px,12vw,160px) 'Silkscreen',monospace;color:var(--butter);right:12vw;top:9vh;text-shadow:4px 4px 0 var(--choco);transform:rotate(12deg)}
-.intro{font:17px/1.65 'DungGeunMo',monospace;color:var(--choco);background:var(--butter);padding:17px 20px;margin:5vh 0 0 2vw;max-width:345px;box-shadow:6px 6px 0 var(--red);transform:rotate(-1.5deg)}
-.bubble-stage{right:7vw;top:26%;width:49vw;height:50%;min-height:320px}
-.bubble{filter:drop-shadow(5px 9px 2px rgba(48,60,70,.13));}
-.bubble svg{overflow:visible;image-rendering:pixelated}
-.doodle{font-family:'Silkscreen',monospace;color:var(--butter);text-shadow:3px 3px 0 var(--choco),-1px -1px 0 var(--choco);font-size:clamp(72px,11vw,145px)}
-.d1{left:0;top:53%}.d2{right:5vw;bottom:7%;font-size:76px}
-.actionbar{margin:4vh 0 0 2vw;gap:12px}
-.action{font:12px 'Silkscreen',monospace;border:2px solid var(--choco);background:var(--red);color:var(--butter);padding:15px 18px;box-shadow:4px 4px 0 var(--choco);letter-spacing:0}
-.action:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--choco)}
-.action.alt{background:var(--butter);color:var(--choco)}
-.hero-bottom{margin-top:6vh;color:var(--choco);font:11px 'Silkscreen',monospace}
-.hero-bottom strong{font:700 clamp(22px,3.5vw,42px) 'Silkscreen',monospace;color:var(--red);letter-spacing:-.04em;text-shadow:2px 2px var(--butter)}
-.section{background:var(--butter);padding:100px 7vw 110px;position:relative}
-.section:before{content:'COLLECT / KEEP / REMEMBER';display:block;font:10px 'Silkscreen',monospace;letter-spacing:.04em;color:var(--red);margin-bottom:52px}
-.section-head{border-bottom:2px solid var(--choco);padding-bottom:24px;align-items:end}
-.eyebrow,.count{font:11px 'Silkscreen',monospace;color:#765d4c;letter-spacing:0}
-h2{font:700 clamp(34px,6vw,72px) 'Silkscreen',monospace;line-height:1.05;letter-spacing:-.08em;color:var(--red);margin-top:16px;text-shadow:2px 2px #f7f2e8}
-.row{border-bottom:1px solid #cbbd9d;padding:23px 6px;grid-template-columns:74px 1fr auto}
-.no,.meta{font:10px 'Silkscreen',monospace;color:#8a7866}
-.wish{font:21px 'DungGeunMo',monospace;color:var(--choco)}
-.footer{background:var(--choco);color:var(--butter);font:10px 'Silkscreen',monospace;padding:35px 7vw;border-top:8px solid var(--red)}
-.footer button{font:10px 'Silkscreen',monospace!important}
-.backdrop{background:rgba(42,45,49,.58);backdrop-filter:blur(3px)}
-.modal{background:var(--butter);border:2px solid var(--choco);box-shadow:9px 9px 0 var(--red);padding:34px}
-.modal small,.modal label,label{font:11px 'Silkscreen',monospace;letter-spacing:0;color:#765d4c}
-.modal h3{font:700 27px 'Silkscreen','DungGeunMo',monospace;line-height:1.25;color:var(--red)}
-textarea{font:18px 'DungGeunMo',monospace;border:2px solid #cbbd9d}
-.pick{font:11px 'Silkscreen',monospace;border:1px solid #b9a98a}.modal-actions button{font:11px 'Silkscreen',monospace}
-.reveal{background:var(--butter);border:2px solid var(--choco);box-shadow:9px 9px 0 var(--red)}
-.reveal small,.reveal button{font:10px 'Silkscreen',monospace}.reveal p{font:23px/1.6 'DungGeunMo',monospace;color:var(--choco)}
-#authScreen{background:#a9cde3!important;position:relative;overflow:hidden}
-#authScreen:before{content:'WISHES IN THE AIR';position:absolute;top:7%;left:7%;font:clamp(18px,4vw,48px) 'Silkscreen',monospace;color:var(--red);transform:rotate(-4deg);text-shadow:2px 2px var(--butter)}
-#authScreen>div{border:2px solid var(--choco)!important;box-shadow:10px 10px 0 var(--red)!important;transform:rotate(1deg)}
-#authScreen h2{font:700 26px/1.25 'Silkscreen','DungGeunMo',monospace!important;color:var(--red)!important;text-shadow:none;margin:18px 0!important}
-#authScreen p{font:17px/1.7 'DungGeunMo',monospace!important}
-#authScreen label{font:11px 'Silkscreen',monospace!important}
-#authScreen button{font:11px 'Silkscreen',monospace!important}
-@media(max-width:650px){
- .top{height:58px;padding:0 16px;font-size:9px}.top nav a{margin-left:9px;font-size:9px}
- .hero{min-height:780px;padding:24px 19px 30px}.hero-head{font-size:9px}.stamp{padding:6px 8px}
- .big-title{font-size:clamp(48px,15vw,90px);margin-top:10vh;line-height:.86}.big-title span{margin-left:7vw}
- .title-flourish{font-size:70px;right:8vw;top:13vh}.bubble-stage{width:88vw;right:1vw;top:36%;height:34%;min-height:250px}
- .intro{font-size:15px;max-width:285px;margin-top:5vh;padding:13px 15px}.actionbar{margin-top:4vh;margin-left:0;gap:10px}.action{font-size:10px;padding:12px 11px}
- .hero-bottom{margin-top:5vh;font-size:9px}.hero-bottom strong{font-size:22px}.d1{top:58%;font-size:70px}.d2{font-size:48px;bottom:8%}
- .section{padding:65px 22px 75px}.section:before{margin-bottom:36px;font-size:9px}.section-head{gap:12px}.eyebrow,.count{font-size:9px}h2{font-size:clamp(29px,9vw,48px)}
- .row{grid-template-columns:38px 1fr;gap:9px;padding:18px 2px}.wish{font-size:18px}.meta{grid-column:2;font-size:9px}
- .footer{font-size:8px;gap:12px}.modal{padding:26px 20px}.modal h3{font-size:22px}
-}
-
+@font-face{font-family:DungGeunMo;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2107@1.1/DungGeunMo.woff') format('woff');font-display:swap}
+:root{--sky:#b8d9e9;--blue:#78a9d3;--mint:#c5e8c5;--butter:#fff0b8;--choco:#49332e;--paper:#f7f3e9;--ink:#302d2a;--mono:'Silkscreen','DungGeunMo',monospace}
+*{box-sizing:border-box;-webkit-font-smoothing:none}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:DungGeunMo,var(--mono)}button,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--paper);color:var(--choco);border-bottom:2px solid var(--choco);font:11px var(--mono)}.top a{color:inherit;margin-left:24px;text-underline-offset:4px}
+.hero{min-height:790px;position:relative;overflow:hidden;isolation:isolate;background:#a9cde3;padding:34px 5.2vw 40px}.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E")}
+.hero-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;font:11px var(--mono);color:var(--choco)}.stamp{padding:8px 12px;border:1.5px solid var(--choco);background:var(--butter);box-shadow:3px 3px 0 var(--choco)}
+.big-title{position:relative;z-index:2;margin:9vh 0 0;color:var(--choco);font:700 clamp(64px,12.6vw,174px)/.78 var(--mono);letter-spacing:-.075em;text-shadow:3px 3px 0 var(--butter)}.big-title span{display:block;margin-left:17vw}
+.title-flourish{position:absolute;right:12vw;top:9vh;color:var(--butter);font:clamp(75px,12vw,160px) var(--mono);text-shadow:4px 4px 0 var(--choco);transform:rotate(12deg)}
+.intro{position:relative;z-index:2;margin:5vh 0 0 2vw;max-width:345px;padding:17px 20px;background:var(--butter);color:var(--choco);font:17px/1.65 DungGeunMo,monospace;box-shadow:6px 6px 0 var(--blue);transform:rotate(-1.5deg)}
+.bubble-stage{position:absolute;z-index:1;right:7vw;top:26%;width:49vw;height:50%;min-height:320px}.bubble{position:absolute;border:0;background:transparent;padding:0;filter:drop-shadow(5px 9px 2px rgba(48,60,70,.13));animation:float var(--t,8s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}.bubble svg{width:100%;height:100%;overflow:visible}.bubble:focus-visible{outline:3px solid var(--choco);outline-offset:5px}@keyframes float{from{translate:-6px 12px;rotate:-5deg}to{translate:13px -24px;rotate:7deg}}@keyframes burst{to{transform:scale(.05);opacity:0}}
+.doodle{position:absolute;z-index:2;color:var(--butter);font:clamp(72px,11vw,145px) var(--mono);text-shadow:3px 3px 0 var(--choco);pointer-events:none}.d1{left:0;top:53%;transform:rotate(-18deg)}.d2{right:5vw;bottom:7%;font-size:76px;transform:rotate(22deg)}
+.actionbar{position:relative;z-index:4;display:flex;gap:12px;flex-wrap:wrap;margin:4vh 0 0 2vw}.action{padding:15px 18px;border:2px solid var(--choco);background:var(--choco);color:var(--butter);font:12px var(--mono);box-shadow:4px 4px 0 var(--blue)}.action.alt{background:var(--mint);color:var(--choco)}.action:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blue)}
+.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;margin-top:6vh;color:var(--choco);font:11px var(--mono)}.hero-bottom strong{color:var(--choco);font:700 clamp(22px,3.5vw,42px) var(--mono);text-shadow:2px 2px var(--butter)}
+.section{padding:100px 7vw 110px;background:var(--butter)}.section:before{content:'COLLECT / KEEP / REMEMBER';display:block;margin-bottom:52px;color:#6f9fbe;font:10px var(--mono)}.section-head{display:flex;justify-content:space-between;align-items:end;padding-bottom:24px;border-bottom:2px solid var(--choco)}.eyebrow,.count{color:#765d4c;font:11px var(--mono)}h2{margin:16px 0 0;color:var(--choco);font:700 clamp(34px,6vw,72px)/1.05 var(--mono);letter-spacing:-.08em;text-shadow:2px 2px var(--mint)}.row{display:grid;grid-template-columns:74px 1fr auto;gap:18px;align-items:center;padding:23px 6px;border-bottom:1px solid #cbbd9d}.no,.meta{color:#8a7866;font:10px var(--mono)}.wish{color:var(--choco);font:21px DungGeunMo,monospace}.empty{padding:30px 5px;color:#8a7866;font-size:17px}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:35px 7vw;border-top:8px solid var(--mint);background:var(--choco);color:var(--butter);font:10px var(--mono)}
+.backdrop{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(42,45,49,.58);backdrop-filter:blur(3px)}.backdrop.show{display:flex}.modal{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;padding:34px;background:var(--butter);border:2px solid var(--choco);box-shadow:9px 9px 0 var(--blue)}.close{position:absolute;right:14px;top:10px;border:0;background:none;color:var(--choco);font-size:25px}.modal small,.modal label{color:#765d4c;font:11px var(--mono)}.modal h3{margin:12px 0 22px;color:var(--choco);font:700 27px/1.25 var(--mono)}.modal label{display:block;margin:18px 0 8px}textarea{display:block;width:100%;min-height:100px;padding:13px;border:2px solid #cbbd9d;background:#fffaf0;color:var(--choco);outline:none;font:18px DungGeunMo,monospace;resize:vertical}.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pick{display:grid;place-items:center;gap:5px;min-height:82px;padding:9px 3px;border:1px solid #b9a98a;background:transparent;color:var(--choco);font:10px var(--mono)}.pick svg{width:28px;height:28px}.pick.active{border:2px solid #4d7963;background:#d8e9d6}.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:30px;height:30px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #b9ac91}.swatch.active{box-shadow:0 0 0 3px var(--choco)}.modal-actions{display:flex;justify-content:end;gap:8px;margin-top:24px}.modal-actions button{padding:12px 17px;border:1px solid var(--choco);background:var(--choco);color:var(--butter);font:11px var(--mono)}.modal-actions .cancel{background:transparent;color:var(--choco)}.reveal{width:min(430px,100%);padding:42px 30px;text-align:center;background:var(--butter);border:2px solid var(--choco);box-shadow:9px 9px 0 var(--blue)}.reveal small{font:10px var(--mono)}.reveal p{margin:25px 0;color:var(--choco);font:23px/1.6 DungGeunMo,monospace;overflow-wrap:anywhere}.reveal button{padding:12px 18px;border:0;background:var(--choco);color:var(--butter);font:10px var(--mono)}
+@media(max-width:650px){.top{height:58px;padding:0 16px;font-size:9px}.top a{margin-left:9px;font-size:9px}.hero{min-height:780px;padding:24px 19px 30px}.hero-head{font-size:9px}.stamp{padding:6px 8px}.big-title{margin-top:10vh;font-size:clamp(48px,15vw,90px);line-height:.86}.big-title span{margin-left:7vw}.title-flourish{top:13vh;right:8vw;font-size:70px}.bubble-stage{top:36%;right:1vw;width:88vw;height:34%;min-height:250px}.intro{max-width:285px;margin-top:5vh;padding:13px 15px;font-size:15px}.actionbar{gap:10px;margin:4vh 0 0}.action{padding:12px 11px;font-size:10px}.hero-bottom{margin-top:5vh;font-size:9px}.hero-bottom strong{font-size:22px}.d1{top:58%;font-size:70px}.d2{bottom:8%;font-size:48px}.section{padding:65px 22px 75px}.section:before{margin-bottom:36px;font-size:9px}.section-head{gap:12px}.eyebrow,.count{font-size:9px}h2{font-size:clamp(29px,9vw,48px)}.row{grid-template-columns:38px 1fr;gap:9px;padding:18px 2px}.wish{font-size:18px}.meta{grid-column:2}.footer{font-size:8px}.modal{padding:26px 20px}.modal h3{font-size:22px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">WISHES IN THE AIR / 2027</div><nav><a href="#all">ALL WISHES</a><a href="#" id="navAdd" onclick="event.preventDefault();window.openWishForm()">BLOW ONE ↗</a></nav><div id="userState">SHARED SKY</div></header>
-<main id="app"><section class="hero"><div class="hero-head"><span class="stamp">2027</span><span class="stamp">JUST OUR CIRCLE</span></div><div class="title-flourish">✳</div><h1 class="big-title">Make a<br><span>wish.</span></h1><div class="intro">A little wish, blown into the open air.<br>우리의 소망을 하나씩 불어 넣고,<br>같은 하늘 아래 둥실 띄워두기.</div><div class="bubble-stage" id="stage"></div><div class="doodle d1">〰</div><div class="doodle d2">✧</div><div class="actionbar"><button class="action" id="add" type="button" onclick="window.openWishForm()">＋ BLOW A BUBBLE</button><button class="action alt" id="random">✳ RANDOM WISH</button></div><div class="hero-bottom"><strong>LET IT FLOAT.</strong><span>TOUCH A BUBBLE<br>TO FIND A WISH ↓</span></div></section><section class="section" id="all"><div class="section-head"><div><div class="eyebrow">A COLLECTION OF LITTLE THINGS</div><h2>All wishes.</h2></div><div class="count" id="count">00 ENTRIES</div></div><div class="list" id="list"></div></section></main>
-
-<footer class="footer"><span>WISHES IN THE AIR — 2027</span><span>MADE TO FLOAT, MADE TO SHARE.</span></footer>
-<div class="backdrop" id="create"><div class="modal"><button class="close" data-close>×</button><small>MAKE YOUR OWN LITTLE THING</small><h3>Blow a wish.</h3><label>YOUR WISH</label><textarea id="wish" maxlength="100" placeholder="올해 해보고 싶은 일을 적어주세요."></textarea><label>SHAPE</label><div class="shapes" id="shapePicks">
-<button type="button" class="pick active" data-shape="circle" onclick="window.selectShape(&quot;circle&quot;)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>ROUND</button>
-<button type="button" class="pick" data-shape="star" onclick="window.selectShape(&quot;star&quot;)"><svg viewBox="0 0 100 100"><path d="M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>STAR</button>
-<button type="button" class="pick" data-shape="heart" onclick="window.selectShape(&quot;heart&quot;)"><svg viewBox="0 0 100 100"><path d="M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>HEART</button>
-<button type="button" class="pick" data-shape="clover" onclick="window.selectShape(&quot;clover&quot;)"><svg viewBox="0 0 100 100"><path d="M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOVER</button>
-<button type="button" class="pick" data-shape="flower" onclick="window.selectShape(&quot;flower&quot;)"><svg viewBox="0 0 100 100"><path d="M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>FLOWER</button>
-<button type="button" class="pick" data-shape="cloud" onclick="window.selectShape(&quot;cloud&quot;)"><svg viewBox="0 0 100 100"><path d="M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOUD</button>
-<button type="button" class="pick" data-shape="moon" onclick="window.selectShape(&quot;moon&quot;)"><svg viewBox="0 0 100 100"><path d="M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>MOON</button>
-<button type="button" class="pick" data-shape="butterfly" onclick="window.selectShape(&quot;butterfly&quot;)"><svg viewBox="0 0 100 100"><path d="M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>BUTTERFLY</button>
-</div><label>COLOUR</label><div class="swatches" id="colorPicks">
-<button type="button" class="swatch active" data-colour="blue" onclick="window.selectColour(&quot;blue&quot;)" style="background:linear-gradient(135deg,#c6e4f2,#8fb7e9)" aria-label="blue"></button><button type="button" class="swatch" data-colour="pink" onclick="window.selectColour(&quot;pink&quot;)" style="background:linear-gradient(135deg,#f4d0dc,#d7b6d7)" aria-label="pink"></button><button type="button" class="swatch" data-colour="mint" onclick="window.selectColour(&quot;mint&quot;)" style="background:linear-gradient(135deg,#d4edc6,#a9d5b2)" aria-label="mint"></button><button type="button" class="swatch" data-colour="butter" onclick="window.selectColour(&quot;butter&quot;)" style="background:linear-gradient(135deg,#fff0b9,#e5d28e)" aria-label="butter"></button><button type="button" class="swatch" data-colour="lilac" onclick="window.selectColour(&quot;lilac&quot;)" style="background:linear-gradient(135deg,#e2d4f0,#b6b6df)" aria-label="lilac"></button>
-</div><div class="modal-actions"><button data-close style="background:transparent;color:var(--choco)">CANCEL</button><button id="submit" type="button" onclick="window.submitWish(event)">BLOW IT ↗</button></div></div></div>
-<div class="backdrop" id="view"><div class="reveal"><small>ONE OF OUR LITTLE WISHES</small><p id="viewText"></p><small id="viewNo"></small><p><button data-close>BACK TO THE SKY</button></p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-/* Public browser key only. Never place a service_role or secret key in this file. */
-const SUPABASE_URL="https://xuvsjrinrucdvjdckgsg.supabase.co",SUPABASE_ANON_KEY="sb_publishable_OqHiX-uDFa5Raz5i1mN6Eg_EpL3lZMQ";
-const configured=!SUPABASE_URL.startsWith("PASTE_")&&!SUPABASE_ANON_KEY.startsWith("PASTE_");
-let supabase=null;
-try { if(configured && window.supabase && typeof window.supabase.createClient==='function') supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); } catch(err) { console.error('Supabase initialization failed; local mode enabled.',err); }
-const S={circle:['ROUND','M50 8 C73 8 92 27 92 50 C92 73 73 92 50 92 C27 92 8 73 8 50 C8 27 27 8 50 8Z'],star:['STAR','M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z'],heart:['HEART','M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z'],clover:['CLOVER','M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z'],flower:['FLOWER','M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z'],cloud:['CLOUD','M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z'],moon:['MOON','M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z'],butterfly:['BUTTERFLY','M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z']};
-const C={blue:['#c6e4f2','#8fb7e9'],pink:['#f4d0dc','#d7b6d7'],mint:['#d4edc6','#a9d5b2'],butter:['#fff0b9','#e5d28e'],lilac:['#e2d4f0','#b6b6df']};
-
-
-let data=[],shape='circle',colour='blue',channel=null;const $=s=>document.querySelector(s);
-// Render controls immediately; do not let optional navigation or network setup block the form.
-
-function svg(id,c){let d=(S[id]||S.circle)[1];return `<svg viewBox="0 0 100 100"><defs><linearGradient id="fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${d}" fill="url(#fill)" stroke="rgba(255,255,255,.95)" stroke-width="2"/><path d="M30 25 Q39 14 49 19 M24 34 Q20 43 24 49" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`}
-function draw(){let stage=$('#stage');stage.innerHTML='';data.forEach((w,i)=>{let b=document.createElement('button');b.className='bubble';let size=58+(i%3)*18;b.style.cssText=`width:${size}px;height:${size}px;left:${(i*19+3)%86}%;top:${(i*23+4)%72}%;--t:${7+i%4*2}s;--delay:${-i}s`;b.innerHTML=svg(w.shape,C[w.colour]||C.blue);b.onclick=()=>{b.classList.add('burst');setTimeout(()=>show(w,i),180)};stage.append(b)})}
-function show(w,i){$('#viewText').textContent='“'+w.text+'”';$('#viewNo').textContent='WISH / '+String(i+1).padStart(3,'0');$('#view').classList.add('show')}
-function list(){let l=$('#list');l.innerHTML='';$('#count').textContent=String(data.length).padStart(2,'0')+' ENTRIES';data.forEach((w,i)=>{let r=document.createElement('div');r.className='row';r.innerHTML=`<span class="no">${String(i+1).padStart(3,'0')}</span><span class="wish"></span><span class="meta">${(S[w.shape]||S.circle)[0]} · ${(w.colour||'blue').toUpperCase()}</span>`;r.querySelector('.wish').textContent=w.text;l.append(r)})}
-function choices(){document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('active',b.dataset.shape===shape));document.querySelectorAll('[data-colour]').forEach(b=>b.classList.toggle('active',b.dataset.colour===colour))}
-function msg(t){console.info(t)}function openModal(){$('#create').classList.add('show');$('#wish').focus()}
-async function loadWishes(){if(!supabase){data=JSON.parse(localStorage.getItem('our-little-bubble-wishes')||'[]');draw();list();return}const {data:rows,error}=await supabase.from('wishes').select('id,text,shape,colour,created_at').order('created_at',{ascending:true});if(error){alert('목록을 불러오지 못했어요. Supabase 권한 설정을 확인해 주세요.');console.error(error);return}data=rows.map(x=>({id:x.id,text:x.text,shape:x.shape,colour:x.colour}));draw();list()}
-
-// Explicit global handlers for Safari/iPad touch interaction.
-window.openWishForm = function(){ $('#create').classList.add('show'); };
-window.selectShape = function(value){
-  if(!S[value]) return;
-  shape=value;
-  choices();
-};
-window.selectColour = function(value){
-  if(!C[value]) return;
-  colour=value;
-  choices();
-};
-window.submitWish = async function(e){
-  if(e){ e.preventDefault(); e.stopPropagation(); }
-  const btn=$('#submit');
-  const t=$('#wish').value.trim();
-  if(!t){ alert('먼저 소원을 적어 주세요.'); $('#wish').focus(); return; }
-  if(btn.dataset.busy==='1') return;
-  btn.dataset.busy='1'; btn.disabled=true;
-  const entry={text:t,shape,colour};
-  data.push(entry);
-  try { localStorage.setItem('our-little-bubble-wishes',JSON.stringify(data)); } catch(err) { console.warn('Local save unavailable',err); }
-  $('#wish').value='';
-  $('#create').classList.remove('show');
-  draw(); list();
-  btn.textContent='SAVED ✓';
-  if(supabase){
-    try {
-      const result=await Promise.race([
-        supabase.from('wishes').insert({text:t,shape,colour}),
-        new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),8000))
-      ]);
-      if(result.error) throw result.error;
-      await loadWishes();
-    } catch(err) {
-      console.error('Shared save failed:',err);
-      alert('버블은 이 기기에 표시했지만 친구들과 공유 저장은 실패했어요. Supabase 연결 또는 공개 INSERT 권한을 확인해 주세요.');
-    }
-  } else {
-    alert('버블은 이 기기에 저장했어요. 친구들과 공유하려면 Supabase 연결이 필요해요.');
-  }
-  btn.disabled=false; btn.dataset.busy='0'; btn.textContent='BLOW IT ↗';
-};
-choices();
-$('#add').addEventListener('click',openModal);
-const navAdd=$('#navAdd'); if(navAdd) navAdd.addEventListener('click',e=>{e.preventDefault();openModal()});
-$('#shapePicks').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(b){shape=b.dataset.shape;choices()}});
-$('#colorPicks').addEventListener('click',e=>{const b=e.target.closest('[data-colour]');if(b){colour=b.dataset.colour;choices()}});
-$('#submit').addEventListener('click', window.submitWish);
-$('#random').onclick=()=>{if(data.length){let i=Math.floor(Math.random()*data.length);show(data[i],i)}};
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.backdrop').classList.remove('show'));document.querySelectorAll('.backdrop').forEach(b=>b.onclick=e=>{if(e.target===b)b.classList.remove('show')});
-if(!configured){console.warn('Supabase 설정값을 확인해 주세요.');loadWishes()}
-else if(!supabase){console.error('Supabase SDK did not load. Running local preview mode.');loadWishes();}
-else{loadWishes();channel=supabase.channel('shared-wishes').on('postgres_changes',{event:'*',schema:'public',table:'wishes'},loadWishes).subscribe()}
-</script></body></html><style>
-/* Revised art direction: follow the supplied sky-blue / mint / butter / chocolate references; no red. */
-:root{--sky:#b8d9e9;--blue:#78a9d3;--mint:#c5e8c5;--red:#78a9d3;--butter:#fff0b8;--choco:#49332e;--paper:#f7f3e9;--ink:#302d2a}
-.big-title{color:var(--choco);text-shadow:4px 4px 0 var(--butter)}
-.title-flourish{color:var(--butter);text-shadow:4px 4px 0 var(--choco)}
-.intro{color:var(--choco);background:var(--butter);box-shadow:6px 6px 0 var(--blue)}
-.action{background:var(--choco);border-color:var(--choco);color:var(--butter);box-shadow:4px 4px 0 var(--blue)}
-.action.alt{background:var(--mint);border-color:var(--choco);color:var(--choco)}
-.hero-bottom strong{color:var(--choco);text-shadow:2px 2px var(--butter)}
-.section:before{color:#6f9fbe}
-h2{color:var(--choco);text-shadow:2px 2px var(--mint)}
-.footer{border-top:8px solid var(--mint)}
-.modal,.reveal{box-shadow:9px 9px 0 var(--blue)}
-.modal h3{color:var(--choco)}
-.swatch.active{box-shadow:0 0 0 2px var(--choco)}
-.reveal button{background:var(--choco);color:var(--butter)}
-#authScreen:before{color:var(--choco);text-shadow:2px 2px var(--butter)}
-#authScreen>div{box-shadow:10px 10px 0 var(--blue)!important}
-#authScreen h2{color:var(--choco)!important}
-#authScreen p[id="authMessage"]{color:#6b5145!important}
-@media(max-width:650px){.big-title{color:var(--choco)}}
-</style>
+<header class="top"><div>WISHES IN THE AIR / 2027</div><nav><a href="#all">ALL WISHES</a><a href="#" id="navAdd">BLOW ONE ↗</a></nav><div id="userState">SHARED SKY</div></header>
+<main>
+<section class="hero"><div class="hero-head"><span class="stamp">2027</span><span class="stamp">JUST OUR CIRCLE</span></div><div class="title-flourish">✳</div><h1 class="big-title">Make a<br><span>wish.</span></h1><div class="intro">A little wish, blown into the open air.<br>우리의 소망을 하나씩 불어 넣고,<br>같은 하늘 아래 둥실 띄워두기.</div><div class="bubble-stage" id="stage" aria-label="등록된 소원 비눗방울"></div><div class="doodle d1">〰</div><div class="doodle d2">✧</div><div class="actionbar"><button class="action" id="add" type="button">＋ BLOW A BUBBLE</button><button class="action alt" id="random" type="button">✳ RANDOM WISH</button></div><div class="hero-bottom"><strong>LET IT FLOAT.</strong><span>TOUCH A BUBBLE<br>TO FIND A WISH ↓</span></div></section>
+<section class="section" id="all"><div class="section-head"><div><div class="eyebrow">A COLLECTION OF LITTLE THINGS</div><h2>All wishes.</h2></div><div class="count" id="count">00 ENTRIES</div></div><div class="list" id="list"></div></section>
+</main><footer class="footer"><span>WISHES IN THE AIR — 2027</span><span>MADE TO FLOAT, MADE TO SHARE.</span></footer>
+<div class="backdrop" id="create"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle"><button class="close" type="button" data-close="create" aria-label="닫기">×</button><small>MAKE YOUR OWN LITTLE THING</small><h3 id="createTitle">Blow a wish.</h3><label for="wish">YOUR WISH</label><textarea id="wish" maxlength="100" placeholder="올해 해보고 싶은 일을 적어주세요."></textarea><label>SHAPE</label><div class="shapes" id="shapePicks">
+<button type="button" class="pick active" data-shape="circle"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>ROUND</button>
+<button type="button" class="pick" data-shape="star"><svg viewBox="0 0 100 100"><path d="M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>STAR</button>
+<button type="button" class="pick" data-shape="heart"><svg viewBox="0 0 100 100"><path d="M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>HEART</button>
+<button type="button" class="pick" data-shape="clover"><svg viewBox="0 0 100 100"><path d="M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOVER</button>
+<button type="button" class="pick" data-shape="flower"><svg viewBox="0 0 100 100"><path d="M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>FLOWER</button>
+<button type="button" class="pick" data-shape="cloud"><svg viewBox="0 0 100 100"><path d="M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>CLOUD</button>
+<button type="button" class="pick" data-shape="moon"><svg viewBox="0 0 100 100"><path d="M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>MOON</button>
+<button type="button" class="pick" data-shape="butterfly"><svg viewBox="0 0 100 100"><path d="M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z" fill="#a9cce0" stroke="white" stroke-width="4"/></svg>BUTTERFLY</button></div>
+<label>COLOUR</label><div class="swatches" id="colorPicks"><button type="button" class="swatch active" data-colour="blue" style="background:linear-gradient(135deg,#c6e4f2,#8fb7e9)" aria-label="파랑"></button><button type="button" class="swatch" data-colour="pink" style="background:linear-gradient(135deg,#f4d0dc,#d7b6d7)" aria-label="분홍"></button><button type="button" class="swatch" data-colour="mint" style="background:linear-gradient(135deg,#d4edc6,#a9d5b2)" aria-label="민트"></button><button type="button" class="swatch" data-colour="butter" style="background:linear-gradient(135deg,#fff0b9,#e5d28e)" aria-label="노랑"></button><button type="button" class="swatch" data-colour="lilac" style="background:linear-gradient(135deg,#e2d4f0,#b6b6df)" aria-label="라일락"></button></div>
+<div class="modal-actions"><button class="cancel" type="button" data-close="create">CANCEL</button><button id="submit" type="button">BLOW IT ↗</button></div></div></div>
+<div class="backdrop" id="view"><div class="reveal" role="dialog" aria-modal="true"><small>ONE OF OUR LITTLE WISHES</small><p id="viewText"></p><small id="viewNo"></small><p><button type="button" data-close="view">BACK TO THE SKY</button></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+// Browser-safe public key only. Never put a service_role or secret key in this file.
+const SUPABASE_URL='https://xuvsjrinrucdvjdckgsg.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_OqHiX-uDFa5Raz5i1mN6Eg_EpL3lZMQ';
+const SHAPES={circle:['ROUND','M50 8 C73 8 92 27 92 50 C92 73 73 92 50 92 C27 92 8 73 8 50 C8 27 27 8 50 8Z'],star:['STAR','M50 5 L61 36 L94 37 L68 57 L77 90 L50 71 L23 90 L32 57 L6 37 L39 36Z'],heart:['HEART','M50 88 C42 79 10 56 10 32 C10 15 31 6 50 27 C69 6 90 15 90 32 C90 56 58 79 50 88Z'],clover:['CLOVER','M50 48 C26 48 17 36 23 22 C29 9 45 12 50 31 C55 12 71 9 77 22 C83 36 74 48 50 48 C74 48 83 62 77 76 C71 89 55 86 50 67 C45 86 29 89 23 76 C17 62 26 48 50 48Z'],flower:['FLOWER','M50 50 C35 45 35 12 50 12 C65 12 65 45 50 50 C55 35 88 35 88 50 C88 65 55 65 50 50 C65 55 65 88 50 88 C35 88 35 55 50 50 C45 65 12 65 12 50 C12 35 45 35 50 50Z'],cloud:['CLOUD','M23 72 C8 72 5 54 15 45 C18 42 22 41 26 42 C28 23 49 16 63 29 C67 33 69 37 70 42 C86 38 97 51 93 64 C91 71 84 75 76 75Z'],moon:['MOON','M67 9 C42 17 31 47 44 69 C53 84 71 90 87 83 C73 99 47 99 29 82 C8 61 14 27 37 13 C47 7 58 5 67 9Z'],butterfly:['BUTTERFLY','M49 48 C34 12 9 11 9 36 C9 51 26 56 47 52 C20 58 22 87 39 86 C48 85 50 66 50 54 C51 66 53 85 62 86 C79 87 80 58 53 52 C74 56 91 51 91 36 C91 11 66 12 51 48Z']};
+const COLOURS={blue:['#c6e4f2','#8fb7e9'],pink:['#f4d0dc','#d7b6d7'],mint:['#d4edc6','#a9d5b2'],butter:['#fff0b9','#e5d28e'],lilac:['#e2d4f0','#b6b6df']};
+const $=s=>document.querySelector(s);let wishes=[],selectedShape='circle',selectedColour='blue',db=null,channel=null;
+function makeId(){return 'w-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function bubbleSvg(shape,colour,id){const path=(SHAPES[shape]||SHAPES.circle)[1],c=COLOURS[colour]||COLOURS.blue;return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${path}" fill="url(#${id})" stroke="rgba(255,255,255,.95)" stroke-width="2"/><path d="M30 25 Q39 14 49 19 M24 34 Q20 43 24 49" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`}
+function render(){const stage=$('#stage'),list=$('#list');stage.replaceChildren();list.replaceChildren();$('#count').textContent=String(wishes.length).padStart(2,'0')+' ENTRIES';if(!wishes.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='아직 떠 있는 소원이 없어요. 첫 번째 비눗방울을 만들어 보세요.';list.append(empty)}wishes.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='bubble';const size=62+(i%3)*17;b.style.cssText=`width:${size}px;height:${size}px;left:${(i*19+3)%86}%;top:${(i*23+4)%72}%;--t:${7+(i%4)*2}s;--delay:${-i}s`;b.innerHTML=bubbleSvg(w.shape,w.colour,'bubble-gradient-'+i);b.setAttribute('aria-label','소원 보기 '+(i+1));b.addEventListener('click',()=>openReveal(w,i));stage.append(b);const row=document.createElement('div');row.className='row';const no=document.createElement('span');no.className='no';no.textContent=String(i+1).padStart(3,'0');const text=document.createElement('span');text.className='wish';text.textContent=w.text;const meta=document.createElement('span');meta.className='meta';meta.textContent=(SHAPES[w.shape]||SHAPES.circle)[0]+' · '+w.colour.toUpperCase();row.append(no,text,meta);list.append(row)})}
+function openReveal(w,i){$('#viewText').textContent='“'+w.text+'”';$('#viewNo').textContent='WISH / '+String(i+1).padStart(3,'0');$('#view').classList.add('show')}
+function setShape(v){if(!SHAPES[v])return;selectedShape=v;document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('active',b.dataset.shape===v))}
+function setColour(v){if(!COLOURS[v])return;selectedColour=v;document.querySelectorAll('[data-colour]').forEach(b=>b.classList.toggle('active',b.dataset.colour===v))}
+function openForm(){setShape('circle');setColour('blue');$('#wish').value='';$('#create').classList.add('show');setTimeout(()=>$('#wish').focus(),80)}
+function closeModal(id){$('#'+id).classList.remove('show')}
+function saveLocal(){try{localStorage.setItem('our-little-bubble-wishes',JSON.stringify(wishes))}catch(e){console.error('Local storage error',e)}}
+function loadLocal(){try{const parsed=JSON.parse(localStorage.getItem('our-little-bubble-wishes')||'[]');return Array.isArray(parsed)?parsed.filter(x=>x&&typeof x.text==='string'&&SHAPES[x.shape]&&COLOURS[x.colour]):[]}catch(e){console.error('Could not read local wishes',e);return []}}
+async function submitWish(){const text=$('#wish').value.trim(),button=$('#submit');if(!text){alert('먼저 소원을 적어 주세요.');$('#wish').focus();return}if(button.disabled)return;button.disabled=true;button.textContent='SAVING...';const item={id:makeId(),text,shape:selectedShape,colour:selectedColour};wishes.push(item);saveLocal();render();closeModal('create');button.disabled=false;button.textContent='BLOW IT ↗';if(db){try{const {error}=await db.from('wishes').insert({text:item.text,shape:item.shape,colour:item.colour});if(error)throw error; }catch(err){console.error('Supabase insert failed:',err);alert('이 기기에는 저장했지만 친구들과 공유 저장은 실패했어요. Supabase 테이블과 INSERT 정책을 확인해야 해요.')}}else{console.info('Supabase unavailable: saved locally on this device only.')}}
+async function loadShared(){if(!db)return;const {data,error}=await db.from('wishes').select('id,text,shape,colour,created_at').order('created_at',{ascending:true});if(error){console.error('Supabase SELECT failed:',error);return}const shared=(data||[]).filter(x=>typeof x.text==='string'&&SHAPES[x.shape]&&COLOURS[x.colour]).map(x=>({id:x.id,text:x.text,shape:x.shape,colour:x.colour}));wishes=shared;saveLocal();render()}
+function initDatabase(){if(!window.supabase?.createClient){console.warn('Supabase SDK unavailable; local mode active');return}try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);loadShared();channel=db.channel('shared-wishes').on('postgres_changes',{event:'*',schema:'public',table:'wishes'},()=>loadShared()).subscribe(status=>console.info('Realtime status:',status))}catch(err){db=null;console.error('Supabase initialization failed:',err)}}
+$('#add').addEventListener('click',openForm);$('#navAdd').addEventListener('click',e=>{e.preventDefault();openForm()});$('#shapePicks').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(b)setShape(b.dataset.shape)});$('#colorPicks').addEventListener('click',e=>{const b=e.target.closest('[data-colour]');if(b)setColour(b.dataset.colour)});$('#submit').addEventListener('click',submitWish);$('#random').addEventListener('click',()=>{if(!wishes.length){alert('아직 등록된 소원이 없어요.');return}const i=Math.floor(Math.random()*wishes.length);openReveal(wishes[i],i)});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));document.querySelectorAll('.backdrop').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)closeModal(bg.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('create');closeModal('view')}});
+wishes=loadLocal();render();initDatabase();
+</script>
+</body>
+</html>
