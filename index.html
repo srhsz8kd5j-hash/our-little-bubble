@@ -148,7 +148,35 @@ function choices(){$('#shapePicks').innerHTML=Object.entries(S).map(([k,v])=>`<b
 function msg(t){console.info(t)}function openModal(){$('#create').classList.add('show');$('#wish').focus()}
 async function loadWishes(){if(!supabase){data=JSON.parse(localStorage.getItem('our-little-bubble-wishes')||'[]');draw();list();return}const {data:rows,error}=await supabase.from('wishes').select('id,text,shape,colour,created_at').order('created_at',{ascending:true});if(error){alert('목록을 불러오지 못했어요. Supabase 권한 설정을 확인해 주세요.');console.error(error);return}data=rows.map(x=>({id:x.id,text:x.text,shape:x.shape,colour:x.colour}));draw();list()}
 $('#add').onclick=openModal;$('#navAdd').onclick=e=>{e.preventDefault();openModal()};$('#shapePicks').onclick=e=>{let b=e.target.closest('[data-shape]');if(b){shape=b.dataset.shape;choices()}};$('#colorPicks').onclick=e=>{let b=e.target.closest('[data-colour]');if(b){colour=b.dataset.colour;choices()}};
-$('#submit').onclick=async()=>{let t=$('#wish').value.trim();if(!t){alert('먼저 소원을 적어 주세요.');return}if(!supabase){data.push({text:t,shape,colour});localStorage.setItem('our-little-bubble-wishes',JSON.stringify(data));$('#wish').value='';$('#create').classList.remove('show');draw();list();alert('이 기기에 임시 저장했어요. 친구들과 공유하려면 Supabase 연결을 복구해야 해요.');return}const {error}=await supabase.from('wishes').insert({text:t,shape,colour});if(error){alert('저장하지 못했어요. Supabase 공개 접근 정책을 확인해 주세요.');console.error(error);return}$('#wish').value='';$('#create').classList.remove('show');await loadWishes()};
+$('#submit').addEventListener('click', async (e)=>{
+  e.preventDefault(); e.stopPropagation();
+  const btn=$('#submit'); const t=$('#wish').value.trim();
+  if(!t){alert('먼저 소원을 적어 주세요.');$('#wish').focus();return;}
+  if(btn.dataset.busy==='1') return;
+  btn.dataset.busy='1'; btn.disabled=true;
+  const entry={text:t,shape,colour};
+  // Show the bubble immediately so the interface never appears unresponsive.
+  data.push(entry);
+  try { localStorage.setItem('our-little-bubble-wishes',JSON.stringify(data)); } catch(err) { console.warn('Local save unavailable',err); }
+  $('#wish').value=''; $('#create').classList.remove('show'); draw(); list();
+  btn.textContent='SAVED ✓';
+  if(supabase){
+    try {
+      const result=await Promise.race([
+        supabase.from('wishes').insert({text:t,shape,colour}),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),8000))
+      ]);
+      if(result.error) throw result.error;
+      await loadWishes();
+    } catch(err) {
+      console.error('Shared save failed:',err);
+      alert('버블은 이 기기에 표시했지만 친구들과 공유 저장은 실패했어요. Supabase 연결 또는 공개 INSERT 권한을 확인해야 해요.');
+    }
+  } else {
+    alert('버블을 이 기기에 저장했어요. 친구들과 공유하려면 Supabase 연결이 필요해요.');
+  }
+  btn.disabled=false; btn.dataset.busy='0'; btn.textContent='BLOW IT ↗';
+});
 $('#random').onclick=()=>{if(data.length){let i=Math.floor(Math.random()*data.length);show(data[i],i)}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.backdrop').classList.remove('show'));document.querySelectorAll('.backdrop').forEach(b=>b.onclick=e=>{if(e.target===b)b.classList.remove('show')});
 choices();
